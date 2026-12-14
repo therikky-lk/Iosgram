@@ -3,8 +3,8 @@
 Status legend: `planned` · `in progress` · `implemented` · `verified` · `blocked`
 
 ## Phase 0 — source and build baseline
-- [ ] Fork or clone the current official Android source.
-- [ ] Record the exact upstream commit.
+- [x] Clone the current official Android source.
+- [x] Record the exact upstream commit.
 - [ ] Create a clean debug build before UI edits.
 - [ ] Register a dedicated Telegram API application and obtain its own API ID/hash.
 - [ ] Configure a unique package ID, Firebase app, and local signing setup.
@@ -20,9 +20,10 @@ Status legend: `planned` · `in progress` · `implemented` · `verified` · `blo
 - [ ] Add icon assets and dark-mode switching to the real navigation layer.
 
 ## Phase 2 — primary navigation and chat list
-- [ ] Replace or adapt the current main navigation with Chats / Contacts / Calls / Settings tabs.
+- [x] Adapt the real main navigation surface (source implemented; runtime unverified).
 - [ ] Preserve fragment state and back-stack behavior.
-- [ ] Redesign chat rows, search, archive, folders, pinned and unread states.
+- [x] Adapt the real dialog search surface (source implemented; runtime unverified).
+- [ ] Redesign chat rows, archive, folders, pinned and unread states.
 - [ ] Verify all row actions, context menus, and long-press behavior.
 
 ## Phase 3 — conversation
@@ -52,4 +53,4 @@ Status legend: `planned` · `in progress` · `implemented` · `verified` · `blo
 - [ ] Prepare an explicitly unofficial app identity and store listing.
 
 ## Current truth
-Starter docs, design skill, token class, and isolated Java UI primitives are prepared. The Telegram source has not yet been forked or modified; none of the components is wired into the app; no APK has been built or tested.
+The pinned upstream source has been cloned and its actual navigation and search classes patched. Patch application and a synthetic build-configuration fixture passed locally. The Android SDK/NDK and dedicated Telegram/Firebase credentials are not available in the execution environment. No APK, device screenshots, login or runtime behavior has been verified.

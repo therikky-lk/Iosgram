@@ -1,0 +1,63 @@
+name: Android integration
+on:
+  push:
+    branches: ['feat/classic-navigation', 'main']
+    paths: ['patches/**', 'scripts/**', 'UPSTREAM_REVISION', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  patch-check:
+    runs-on: ubuntu-latest
+    outputs:
+      configured: ${{ steps.configuration.outputs.configured }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/prepare-upstream.sh
+      - name: Check whether private build credentials exist
+        id: configuration
+        env:
+          API_ID: ${{ secrets.IOSGRAM_API_ID }}
+          API_HASH: ${{ secrets.IOSGRAM_API_HASH }}
+          FIREBASE_JSON: ${{ secrets.IOSGRAM_FIREBASE_JSON }}
+        run: |
+          if [[ -n "$API_ID" && -n "$API_HASH" && -n "$FIREBASE_JSON" ]]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Patch checked. Add dedicated build credentials to enable debug APK."
+          fi
+  debug-apk:
+    needs: patch-check
+    if: needs.patch-check.outputs.configured == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      IOSGRAM_API_ID: ${{ secrets.IOSGRAM_API_ID }}
+      IOSGRAM_API_HASH: ${{ secrets.IOSGRAM_API_HASH }}
+      FIREBASE_JSON: ${{ secrets.IOSGRAM_FIREBASE_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate dedicated build configuration
+        run: |
+          test -n "$IOSGRAM_API_ID" && test -n "$IOSGRAM_API_HASH" && test -n "$FIREBASE_JSON" || {
+            echo "::error::Set IOSGRAM_API_ID, IOSGRAM_API_HASH, IOSGRAM_FIREBASE_JSON in repository Actions secrets."
+            exit 1
+          }
+          umask 077
+          printf '%s' "$FIREBASE_JSON" > "$RUNNER_TEMP/iosgram-google-services.json"
+          echo "IOSGRAM_FIREBASE_JSON=$RUNNER_TEMP/iosgram-google-services.json" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android toolchain
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
+      - name: Build signed debug APK
+        run: bash scripts/build-android.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iosgram-debug
+          path: .work/apk/iosgram-debug.apk
+          if-no-files-found: error
+          retention-days: 7

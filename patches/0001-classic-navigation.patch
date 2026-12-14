@@ -1,0 +1,736 @@
+diff --git a/TMessagesProj/config/release/AndroidManifest_standalone.xml b/TMessagesProj/config/release/AndroidManifest_standalone.xml
+index 53e0fa7..a089d17 100644
+--- a/TMessagesProj/config/release/AndroidManifest_standalone.xml
++++ b/TMessagesProj/config/release/AndroidManifest_standalone.xml
+@@ -34,8 +34,8 @@
+     <uses-permission android:name="android.permission.SEND_SMS" />
+ 
+     <application
+-        android:icon="@mipmap/ic_launcher_sa"
+-        android:roundIcon="@mipmap/ic_launcher_sa"
++        android:icon="@drawable/iosgram_launcher"
++        android:roundIcon="@drawable/iosgram_launcher"
+         android:label="@string/AppName"
+         android:theme="@style/Theme.TMessages.Start"
+         android:hardwareAccelerated="true"
+@@ -48,8 +48,8 @@
+             android:enabled="false"
+             android:name="org.telegram.messenger.VintageIcon"
+             android:targetActivity="org.telegram.ui.LaunchActivity"
+-            android:icon="@mipmap/icon_6_launcher_sa"
+-            android:roundIcon="@mipmap/icon_6_launcher_sa"
++            android:icon="@drawable/iosgram_launcher"
++            android:roundIcon="@drawable/iosgram_launcher"
+             android:exported="true"
+             tools:node="replace">
+ 
+@@ -64,8 +64,8 @@
+             android:enabled="false"
+             android:name="org.telegram.messenger.AquaIcon"
+             android:targetActivity="org.telegram.ui.LaunchActivity"
+-            android:icon="@mipmap/icon_4_launcher_sa"
+-            android:roundIcon="@mipmap/icon_4_launcher_sa"
++            android:icon="@drawable/iosgram_launcher"
++            android:roundIcon="@drawable/iosgram_launcher"
+             android:exported="true"
+             tools:node="replace">
+ 
+@@ -80,8 +80,8 @@
+             android:enabled="false"
+             android:name="org.telegram.messenger.PremiumIcon"
+             android:targetActivity="org.telegram.ui.LaunchActivity"
+-            android:icon="@mipmap/icon_3_launcher_sa"
+-            android:roundIcon="@mipmap/icon_3_launcher_sa"
++            android:icon="@drawable/iosgram_launcher"
++            android:roundIcon="@drawable/iosgram_launcher"
+             android:exported="true"
+             tools:node="replace">
+ 
+@@ -96,8 +96,8 @@
+             android:enabled="false"
+             android:name="org.telegram.messenger.TurboIcon"
+             android:targetActivity="org.telegram.ui.LaunchActivity"
+-            android:icon="@mipmap/icon_5_launcher_sa"
+-            android:roundIcon="@mipmap/icon_5_launcher_sa"
++            android:icon="@drawable/iosgram_launcher"
++            android:roundIcon="@drawable/iosgram_launcher"
+             android:exported="true"
+             tools:node="replace">
+ 
+@@ -112,8 +112,8 @@
+             android:enabled="false"
+             android:name="org.telegram.messenger.NoxIcon"
+             android:targetActivity="org.telegram.ui.LaunchActivity"
+-            android:icon="@mipmap/icon_2_launcher_sa"
+-            android:roundIcon="@mipmap/icon_2_launcher_sa"
++            android:icon="@drawable/iosgram_launcher"
++            android:roundIcon="@drawable/iosgram_launcher"
+             android:exported="true"
+             tools:node="replace">
+ 
+diff --git a/TMessagesProj/src/main/AndroidManifest.xml b/TMessagesProj/src/main/AndroidManifest.xml
+index b5f91de..5de9779 100644
+--- a/TMessagesProj/src/main/AndroidManifest.xml
++++ b/TMessagesProj/src/main/AndroidManifest.xml
+@@ -137,8 +137,8 @@
+             android:enabled="false"
+             android:name="org.telegram.messenger.VintageIcon"
+             android:targetActivity="org.telegram.ui.LaunchActivity"
+-            android:icon="@mipmap/icon_6_launcher"
+-            android:roundIcon="@mipmap/icon_6_launcher_round"
++            android:icon="@drawable/iosgram_launcher"
++            android:roundIcon="@drawable/iosgram_launcher"
+             android:exported="true">
+ 
+             <intent-filter>
+@@ -153,8 +153,8 @@
+             android:enabled="false"
+             android:name="org.telegram.messenger.AquaIcon"
+             android:targetActivity="org.telegram.ui.LaunchActivity"
+-            android:icon="@mipmap/icon_4_launcher"
+-            android:roundIcon="@mipmap/icon_4_launcher_round"
++            android:icon="@drawable/iosgram_launcher"
++            android:roundIcon="@drawable/iosgram_launcher"
+             android:exported="true">
+ 
+             <intent-filter>
+@@ -169,8 +169,8 @@
+             android:enabled="false"
+             android:name="org.telegram.messenger.PremiumIcon"
+             android:targetActivity="org.telegram.ui.LaunchActivity"
+-            android:icon="@mipmap/icon_3_launcher"
+-            android:roundIcon="@mipmap/icon_3_launcher_round"
++            android:icon="@drawable/iosgram_launcher"
++            android:roundIcon="@drawable/iosgram_launcher"
+             android:exported="true">
+ 
+             <intent-filter>
+@@ -185,8 +185,8 @@
+             android:enabled="false"
+             android:name="org.telegram.messenger.TurboIcon"
+             android:targetActivity="org.telegram.ui.LaunchActivity"
+-            android:icon="@mipmap/icon_5_launcher"
+-            android:roundIcon="@mipmap/icon_5_launcher_round"
++            android:icon="@drawable/iosgram_launcher"
++            android:roundIcon="@drawable/iosgram_launcher"
+             android:exported="true">
+ 
+             <intent-filter>
+@@ -201,8 +201,8 @@
+             android:enabled="false"
+             android:name="org.telegram.messenger.NoxIcon"
+             android:targetActivity="org.telegram.ui.LaunchActivity"
+-            android:icon="@mipmap/icon_2_launcher"
+-            android:roundIcon="@mipmap/icon_2_launcher_round"
++            android:icon="@drawable/iosgram_launcher"
++            android:roundIcon="@drawable/iosgram_launcher"
+             android:exported="true">
+ 
+             <intent-filter>
+@@ -271,25 +271,25 @@
+                 <data android:host="t.me" android:scheme="http" />
+                 <data android:host="t.me" android:scheme="https" />
+             </intent-filter>
+-            <intent-filter android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:priority="1">
++            <intent-filter android:icon="@drawable/iosgram_launcher" android:roundIcon="@drawable/iosgram_launcher" android:priority="1">
+                 <action android:name="android.intent.action.VIEW"/>
+                 <category android:name="android.intent.category.DEFAULT" />
+                 <category android:name="android.intent.category.BROWSABLE" />
+                 <data android:scheme="tonsite" />
+             </intent-filter>
+-            <intent-filter android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:priority="1">
++            <intent-filter android:icon="@drawable/iosgram_launcher" android:roundIcon="@drawable/iosgram_launcher" android:priority="1">
+                 <action android:name="android.intent.action.VIEW" />
+                 <category android:name="android.intent.category.BROWSABLE" />
+                 <category android:name="android.intent.category.DEFAULT" />
+                 <data android:scheme="tg" />
+             </intent-filter>
+-            <intent-filter android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:priority="1">
++            <intent-filter android:icon="@drawable/iosgram_launcher" android:roundIcon="@drawable/iosgram_launcher" android:priority="1">
+                 <action android:name="android.intent.action.VIEW" />
+                 <category android:name="android.intent.category.DEFAULT" />
+                 <category android:name="android.intent.category.BROWSABLE" />
+                 <data android:scheme="ton" android:host="transfer" android:pathPrefix="/" />
+             </intent-filter>
+-            <intent-filter android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:priority="1">
++            <intent-filter android:icon="@drawable/iosgram_launcher" android:roundIcon="@drawable/iosgram_launcher" android:priority="1">
+                 <action android:name="android.intent.action.VIEW" />
+                 <category android:name="android.intent.category.DEFAULT" />
+                 <category android:name="android.intent.category.BROWSABLE" />
+@@ -345,7 +345,7 @@
+             android:stateNotNeeded="true"
+             android:theme="@style/Theme.TMessages.Transparent"
+             android:exported="true">
+-            <intent-filter android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:priority="1">
++            <intent-filter android:icon="@drawable/iosgram_launcher" android:roundIcon="@drawable/iosgram_launcher" android:priority="1">
+                 <action android:name="android.intent.action.VIEW" />
+                 <category android:name="android.intent.category.BROWSABLE" />
+                 <category android:name="android.intent.category.DEFAULT" />
+@@ -358,7 +358,7 @@
+             android:hardwareAccelerated="true"
+             android:windowSoftInputMode="adjustPan"
+             android:exported="true">
+-            <intent-filter android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">
++            <intent-filter android:icon="@drawable/iosgram_launcher" android:roundIcon="@drawable/iosgram_launcher">
+                 <action android:name="org.telegram.passport.AUTHORIZE"/>
+                 <category android:name="android.intent.category.DEFAULT"/>
+             </intent-filter>
+@@ -369,7 +369,7 @@
+             android:hardwareAccelerated="true"
+             android:windowSoftInputMode="adjustPan"
+             android:exported="true">
+-            <intent-filter android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">
++            <intent-filter android:icon="@drawable/iosgram_launcher" android:roundIcon="@drawable/iosgram_launcher">
+                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
+             </intent-filter>
+         </activity>
+@@ -379,7 +379,7 @@
+             android:hardwareAccelerated="true"
+             android:windowSoftInputMode="adjustPan"
+             android:exported="true">
+-            <intent-filter android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">
++            <intent-filter android:icon="@drawable/iosgram_launcher" android:roundIcon="@drawable/iosgram_launcher">
+                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
+             </intent-filter>
+         </activity>
+@@ -388,7 +388,7 @@
+ <!--            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode"-->
+ <!--            android:hardwareAccelerated="true"-->
+ <!--            android:windowSoftInputMode="adjustPan">-->
+-<!--            <intent-filter android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">-->
++<!--            <intent-filter android:icon="@drawable/iosgram_launcher" android:roundIcon="@drawable/iosgram_launcher">-->
+ <!--                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>-->
+ <!--            </intent-filter>-->
+ <!--        </activity>-->
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/LiteMode.java b/TMessagesProj/src/main/java/org/telegram/messenger/LiteMode.java
+index 3841a88..be1ee9c 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/LiteMode.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/LiteMode.java
+@@ -47,7 +47,7 @@ public class LiteMode {
+     public static final int FLAG_CHAT_SCALE = 32768;
+     public static final int FLAG_CHAT_THANOS = 65536;
+     public static final int FLAG_LIQUID_GLASS = 1 << 18;
+-    public static final int FLAGS_CHAT = FLAG_CHAT_BACKGROUND | FLAG_CHAT_FORUM_TWOCOLUMN | FLAG_CHAT_SPOILER | FLAG_CHAT_BLUR | FLAG_CHAT_SCALE | FLAG_CHAT_THANOS | FLAG_LIQUID_GLASS;
++    public static final int FLAGS_CHAT = FLAG_CHAT_BACKGROUND | FLAG_CHAT_FORUM_TWOCOLUMN | FLAG_CHAT_SPOILER | FLAG_CHAT_BLUR | FLAG_CHAT_SCALE | FLAG_CHAT_THANOS; // Iosgram, 2026-12-14: classic visual mode.
+ 
+     public static final int FLAG_CALLS_ANIMATIONS = 512;
+     public static final int FLAG_AUTOPLAY_VIDEOS = 1024;
+@@ -119,7 +119,7 @@ public class LiteMode {
+                 onPowerSaverApplied(lastPowerSaverApplied = false);
+             }
+         }
+-        return value;
++        return value & ~FLAG_LIQUID_GLASS;
+     }
+ 
+     private static final long BATTERY_LEVEL_QUERY_INTERVAL = 60 * 1000;
+@@ -235,7 +235,7 @@ public class LiteMode {
+     public static void setAllFlags(int flags) {
+         // in settings it is already handled. would you handle it? 🫵
+         // onFlagsUpdate(value, flags);
+-        value = flags;
++        value = flags & ~FLAG_LIQUID_GLASS;
+         savePreference();
+     }
+ 
+@@ -343,7 +343,7 @@ public class LiteMode {
+         }
+ 
+         int prevValue = value;
+-        value = preferences.getInt("lite_mode6", defaultValue);
++        value = preferences.getInt("lite_mode6", defaultValue) & ~FLAG_LIQUID_GLASS;
+         if (loaded) {
+             onFlagsUpdate(prevValue, value);
+         }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentSearchField.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentSearchField.java
+index 675afef..ce3eda2 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentSearchField.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentSearchField.java
+@@ -67,6 +67,14 @@ public class FragmentSearchField extends FrameLayout implements FactorAnimator.T
+     private boolean closeButtonForcedVisible;
+     public final EditTextBoldCursor editText;
+     private BlurredBackgroundDrawable blurredBackgroundDrawable;
++    private boolean classicStyle;
++
++    // Iosgram, 2026-12-14: opt in from the dialog list only.
++    public void setClassicStyle(boolean enabled) {
++        classicStyle = enabled;
++        updateColors();
++        invalidate();
++    }
+ 
+     public FragmentSearchField(Context context, Theme.ResourcesProvider resourcesProvider) {
+         super(context);
+@@ -216,6 +224,7 @@ public class FragmentSearchField extends FrameLayout implements FactorAnimator.T
+     }
+ 
+     public void setBlurredBackgroundVisibility(float visibility) {
++        if (classicStyle) return;
+         final int alpha = (int) (255 * visibility);
+         boolean changed = false;
+         if (blurredBackgroundDrawable != null) {
+@@ -275,7 +284,10 @@ public class FragmentSearchField extends FrameLayout implements FactorAnimator.T
+     @Override
+     public void updateColors() {
+         final boolean isDark = resourcesProvider != null ? resourcesProvider.isDark() : Theme.isCurrentThemeDark();
+-        bg = isSectionBackground ?
++        bg = classicStyle ? Theme.createRoundRectDrawable(dp(12),
++            androidx.core.graphics.ColorUtils.blendARGB(getThemedColor(Theme.key_windowBackgroundWhite),
++                getThemedColor(Theme.key_windowBackgroundWhiteBlackText), isDark ? 0.10f : 0.065f)) :
++            isSectionBackground ?
+             Theme.createRoundRectDrawableShadowed(dp(20), getThemedColor(Theme.key_windowBackgroundWhite)) :
+             Theme.createRoundRectDrawable(dp(20), isWhiteBackground ? getThemedColor(Theme.key_windowBackgroundWhite) : getThemedColor(Theme.key_windowBackgroundWhiteBlackText, isDark ? 0.07f : 0.05f));
+         searchIcon.setColorFilter(getThemedColor(Theme.key_windowBackgroundWhiteBlackText, 0.6f), PorterDuff.Mode.MULTIPLY);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
+index e252496..1a8e638 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
+@@ -133,6 +133,13 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+     private boolean hasGestureSelectedOverride;
+     private float gestureSelectedOverride;
+     private boolean skipDrawSelector;
++    // Iosgram, 2026-12-14: preserve existing tab routing and badges; change only main-tab presentation.
++    private boolean classicMainTab;
++    public void setClassicMainTab(boolean enabled) {
++        classicMainTab = enabled;
++        textView.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
++        updateColorsLottie();
++    }
+ 
+     public void setGestureSelectedOverride(float gestureSelectedOverride, boolean allow) {
+         this.gestureSelectedOverride = gestureSelectedOverride;
+@@ -151,7 +158,13 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+     protected void dispatchDraw(@NonNull Canvas canvas) {
+         final float viewWidth = hasVisualWidth ? visualWidth : getWidth();
+         final float selectedFactor = hasGestureSelectedOverride ? gestureSelectedOverride : isSelectedAnimator.getFloatValue();
+-        if (selectedFactor > 0 && !skipDrawSelector) {
++        if (classicMainTab && selectedFactor > 0 && !skipDrawSelector) {
++            // A slim selection marker, visually distinct from the original glass capsule.
++            paintCounterBackground.setColor(Theme.multAlpha(colorSelectedText, selectedFactor));
++            tmpRectF.set(viewWidth / 2f - dp(9), getHeight() - dp(3),
++                         viewWidth / 2f + dp(9), getHeight() - dp(1));
++            canvas.drawRoundRect(tmpRectF, dp(1), dp(1), paintCounterBackground);
++        } else if (selectedFactor > 0 && !skipDrawSelector) {
+             final float alpha = AnimatorUtils.DECELERATE_INTERPOLATOR.getInterpolation(selectedFactor);
+ 
+             paintCounterBackground.setColor(Theme.multAlpha(colorSelected, 0.09f * alpha));
+@@ -234,7 +247,12 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+         isSelectedAnimator.setValue(selected, animated);
+         checkPlayAnimation(animated);
+ 
+-        textView.setTypeface(selected ? AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_EXTRA_BOLD) : AndroidUtilities.bold());
++        if (classicMainTab) {
++            super.setSelected(selected);
++            textView.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
++        } else {
++            textView.setTypeface(selected ? AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_EXTRA_BOLD) : AndroidUtilities.bold());
++        }
+     }
+ 
+     public boolean isTabSelected() {
+@@ -267,9 +285,9 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+     @Override
+     public void updateColors() {
+         // every theme frame: applyColors allocates a color filter, so only when a color changed
+-        if (colorDefault != Theme.getColor(Theme.key_glass_tabUnselected, resourcesProvider) ||
+-            colorSelected != Theme.getColor(Theme.key_glass_tabSelected, resourcesProvider) ||
+-            colorSelectedText != Theme.getColor(Theme.key_glass_tabSelectedText, resourcesProvider)) {
++        if (colorDefault != Theme.getColor(classicMainTab ? Theme.key_windowBackgroundWhiteGrayText6 : Theme.key_glass_tabUnselected, resourcesProvider) ||
++            colorSelected != Theme.getColor(classicMainTab ? Theme.key_windowBackgroundWhiteBlueText : Theme.key_glass_tabSelected, resourcesProvider) ||
++            colorSelectedText != Theme.getColor(classicMainTab ? Theme.key_windowBackgroundWhiteBlueText : Theme.key_glass_tabSelectedText, resourcesProvider)) {
+             updateColorsLottie();
+         }
+     }
+@@ -279,12 +297,16 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+         colors.add(Theme.key_glass_tabUnselected);
+         colors.add(Theme.key_glass_tabSelected);
+         colors.add(Theme.key_glass_tabSelectedText);
++        if (classicMainTab) {
++            colors.add(Theme.key_windowBackgroundWhiteGrayText6);
++            colors.add(Theme.key_windowBackgroundWhiteBlueText);
++        }
+     }
+ 
+     public void updateColorsLottie() {
+-        colorDefault = Theme.getColor(Theme.key_glass_tabUnselected, resourcesProvider);
+-        colorSelected = Theme.getColor(Theme.key_glass_tabSelected, resourcesProvider);
+-        colorSelectedText = Theme.getColor(Theme.key_glass_tabSelectedText, resourcesProvider);
++        colorDefault = Theme.getColor(classicMainTab ? Theme.key_windowBackgroundWhiteGrayText6 : Theme.key_glass_tabUnselected, resourcesProvider);
++        colorSelected = Theme.getColor(classicMainTab ? Theme.key_windowBackgroundWhiteBlueText : Theme.key_glass_tabSelected, resourcesProvider);
++        colorSelectedText = Theme.getColor(classicMainTab ? Theme.key_windowBackgroundWhiteBlueText : Theme.key_glass_tabSelectedText, resourcesProvider);
+         applyColors();
+         invalidate();
+     }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+index c986ae7..32c8ba1 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+@@ -5099,7 +5099,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         }
+ 
+         if (fragmentSearchField != null) {
+-            fragmentSearchField.setupBlurredBackground(iBlur3FactoryLiquidGlass.create(fragmentSearchField, BlurredBackgroundProviderImpl.topPanel(resourceProvider)));
++            // Iosgram, 2026-12-14: the actual searchable field retains its filters and listeners.
++            fragmentSearchField.setClassicStyle(true);
+         }
+ 
+         dialogStoriesCell = new DialogStoriesCell(context, this, currentAccount, isArchive() ? DialogStoriesCell.TYPE_ARCHIVE : DialogStoriesCell.TYPE_DIALOGS) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LiteModeSettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LiteModeSettingsActivity.java
+index ef68827..bad2db5 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LiteModeSettingsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LiteModeSettingsActivity.java
+@@ -279,9 +279,8 @@ public class LiteModeSettingsActivity extends BaseFragment {
+             if (SharedConfig.canBlurChat()) {
+                 items.add(Item.asCheckbox(LocaleController.getString("LiteOptionsBlur2"), LiteMode.FLAG_CHAT_BLUR));
+             }
+-            if (Build.VERSION.SDK_INT >= 33 && (SharedConfig.getDevicePerformanceClass() >= SharedConfig.PERFORMANCE_CLASS_AVERAGE || BuildVars.DEBUG_PRIVATE_VERSION)) {
+-                items.add(Item.asCheckbox(LocaleController.getString("LiteOptionsLiquidGlass"), LiteMode.FLAG_LIQUID_GLASS));
+-            }
++            // Iosgram, 2026-12-14: Liquid Glass is intentionally unavailable;
++            // other blur and power-saving controls remain functional.
+             items.add(Item.asCheckbox(LocaleController.getString("LiteOptionsScale"), LiteMode.FLAG_CHAT_SCALE));
+             if (ThanosEffect.supports()) {
+                 items.add(Item.asCheckbox(LocaleController.getString("LiteOptionsThanos"), LiteMode.FLAG_CHAT_THANOS));
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+index ff1bbd6..a9ebfd1 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
+@@ -151,18 +151,15 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+     private UpdateLayoutWrapper updateLayoutWrapper;
+     private FrameLayout tabsViewWrapper;
+     private MainTabsLayout tabsView;
+-    private BlurredBackgroundDrawable tabsViewBackground;
++    // Iosgram, 2026-12-14: use a solid, theme-aware navigation surface.
++    private org.telegram.ui.ios18.ClassicTabBarBackground tabsViewBackground;
+     private View fadeView;
+ 
+     public MainTabsActivity() {
+         super();
+-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+-            iBlur3SourceTabGlass = createTabSource(false);
+-            iBlur3SourceTabFrosted = createTabSource(true);
+-        } else {
+-            iBlur3SourceTabGlass = null;
+-            iBlur3SourceTabFrosted = null;
+-        }
++        // The classic navigation surface does not sample the content below it.
++        iBlur3SourceTabGlass = null;
++        iBlur3SourceTabFrosted = null;
+ 
+         iBlur3SourceColor = new GlassSourceColor();
+ 
+@@ -370,8 +367,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+ 
+         tabsView = new MainTabsLayout(context, resourceProvider);
+         tabsView.setClipChildren(false);
+-        tabsView.setPadding(dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4));
+-        tabsView.setMaxWidth(dp(328 + DialogsActivity.MAIN_TABS_MARGIN * 2));
++        tabsView.setClassicStyle(true);
++        tabsView.setPadding(dp(8), dp(12), dp(8), dp(6));
+ 
+         tabs = new GlassTabView[INDEX_PROFILE + 1];
+         tabs[INDEX_CHATS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CHATS, R.string.MainTabsChats);
+@@ -394,6 +391,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+ 
+         for (final int index : TABS_ORDER) {
+             final GlassTabView view = tabs[index];
++            view.setClassicMainTab(true);
+ 
+             tabs[index].setOnClickListener(v -> {
+                 if (viewPager.isManualScrolling() || viewPager.isTouch()) {
+@@ -425,16 +423,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+ 
+         final ViewPositionWatcher viewPositionWatcher = new ViewPositionWatcher(contentView);
+ 
+-        BlurredBackgroundDrawableViewFactory iBlur3FactoryGlass = new BlurredBackgroundDrawableViewFactory(
+-            iBlur3SourceTabGlass != null ? iBlur3SourceTabGlass : iBlur3SourceColor,
+-            iBlur3SourceTabFrosted != null ? iBlur3SourceTabFrosted : iBlur3SourceColor,
+-            iBlur3SourceColor);
+-        iBlur3FactoryGlass.setSourceRootView(viewPositionWatcher, contentView);
+-        iBlur3FactoryGlass.setLiquidGlassEffectAllowed(true);
+-
+-        tabsViewBackground = iBlur3FactoryGlass.create(tabsView, BlurredBackgroundProviderImpl.mainTabs(resourceProvider));
+-        tabsViewBackground.setRadius(dp(DialogsActivity.MAIN_TABS_HEIGHT / 2f));
+-        tabsViewBackground.setPadding(dp(DialogsActivity.MAIN_TABS_MARGIN - 0.334f));
++        tabsViewBackground = new org.telegram.ui.ios18.ClassicTabBarBackground(resourceProvider);
+         tabsView.setBackground(tabsViewBackground);
+ 
+         BlurredBackgroundDrawableViewFactory iBlur3FactoryFade = new BlurredBackgroundDrawableViewFactory(iBlur3SourceColor);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsLayout.java
+index a08be66..2acbe14 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsLayout.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsLayout.java
+@@ -43,10 +43,24 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
+ 
+     @Override
+     public void getScrimOcclusions(Utilities.Callback<Path> shapes) {
+-        if (getBackground() instanceof BlurredBackgroundDrawable) shapes.run(((BlurredBackgroundDrawable) getBackground()).getPath());
++        if (classicStyle) {
++            Path outline = new Path();
++            outline.addRect(0, 0, getWidth(), getHeight(), Path.Direction.CW);
++            shapes.run(outline);
++        } else if (getBackground() instanceof BlurredBackgroundDrawable) {
++            shapes.run(((BlurredBackgroundDrawable) getBackground()).getPath());
++        }
+     }
+ 
+ 
++    // Iosgram, 2026-12-14: opt in only from MainTabsActivity, not media/statistics tabs.
++    private boolean classicStyle;
++    public void setClassicStyle(boolean classicStyle) {
++        this.classicStyle = classicStyle;
++        requestLayout();
++        invalidate();
++    }
++
+     private final Theme.ResourcesProvider resourcesProvider;
+ 
+     public MainTabsLayout(Context context, Theme.ResourcesProvider resourcesProvider) {
+@@ -77,7 +91,7 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
+         }
+ 
+         final int maxTotalWidthForTabs = width - getPaddingLeft() - getPaddingRight();
+-        final int minTotalWidthForTabs = Math.min(dp(320), maxTotalWidthForTabs);
++        final int minTotalWidthForTabs = classicStyle ? maxTotalWidthForTabs : Math.min(dp(320), maxTotalWidthForTabs);
+ 
+         int chosenPass = PASS_TEXT_SIZES_DP.length - 1;
+         float lastMeasuredTextSize = -1;
+@@ -144,12 +158,14 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
+         }
+ 
+         int l = 0;
++        float cumulativeWidth = 0;
+         for (int a = 0, N = getChildCount(); a < N; a++) {
+             if (!isViewVisible(getChildAt(a))) {
+                 continue;
+             }
+ 
+-            tabsWidth[a] = Math.round(tabsTextWidthWithMargin[a]);
++            cumulativeWidth += tabsTextWidthWithMargin[a];
++            tabsWidth[a] = classicStyle ? Math.round(cumulativeWidth) - l : Math.round(tabsTextWidthWithMargin[a]);
+             tabsLeftPos[a] = l;
+             l += tabsWidth[a];
+         }
+@@ -320,7 +336,7 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
+ 
+     @Override
+     protected void dispatchDraw(@NonNull Canvas canvas) {
+-        if (drawCustomSelector) {
++        if (drawCustomSelector && !classicStyle) {
+             final float x = animatedLongSelectedViewCenterX + animatedLongSelectedViewOffsetX;
+             final float sWidth = getInterpolatedWidthByX(x, this);
+             final float sHeight = getHeight() - getPaddingTop() - getPaddingBottom();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ios18/ClassicTabBarBackground.java b/TMessagesProj/src/main/java/org/telegram/ui/ios18/ClassicTabBarBackground.java
+new file mode 100644
+index 0000000..25c20f6
+--- /dev/null
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ios18/ClassicTabBarBackground.java
+@@ -0,0 +1,50 @@
++/*
++ * Iosgram, 2026-12-14.
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++package org.telegram.ui.ios18;
++
++import android.graphics.Canvas;
++import android.graphics.ColorFilter;
++import android.graphics.Paint;
++import android.graphics.PixelFormat;
++import android.graphics.Rect;
++import android.graphics.drawable.Drawable;
++import androidx.annotation.NonNull;
++import org.telegram.ui.ActionBar.Theme;
++
++/** Solid theme surface with a one-pixel top divider; no content capture or blur. */
++public final class ClassicTabBarBackground extends Drawable {
++    private final Theme.ResourcesProvider resourcesProvider;
++    private final Paint paint = new Paint();
++    private int surface, divider, alpha = 255;
++
++    public ClassicTabBarBackground(Theme.ResourcesProvider resourcesProvider) {
++        this.resourcesProvider = resourcesProvider;
++        updateColors();
++    }
++
++    public void updateColors() {
++        surface = Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider);
++        divider = Theme.getColor(Theme.key_divider, resourcesProvider);
++        invalidateSelf();
++    }
++
++    @Override public void draw(@NonNull Canvas canvas) {
++        Rect rect = getBounds();
++        paint.setColor(Theme.multAlpha(surface, alpha / 255f));
++        canvas.drawRect(rect, paint);
++        paint.setColor(Theme.multAlpha(divider, alpha / 255f));
++        canvas.drawRect(rect.left, rect.top, rect.right, rect.top + 1, paint);
++    }
++
++    @Override public void setAlpha(int alpha) {
++        this.alpha = alpha;
++        invalidateSelf();
++    }
++    @Override public void setColorFilter(ColorFilter filter) {
++        paint.setColorFilter(filter);
++        invalidateSelf();
++    }
++    @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
++}
+diff --git a/TMessagesProj/src/main/res/drawable/iosgram_launcher.xml b/TMessagesProj/src/main/res/drawable/iosgram_launcher.xml
+new file mode 100644
+index 0000000..aaa9e9e
+--- /dev/null
++++ b/TMessagesProj/src/main/res/drawable/iosgram_launcher.xml
+@@ -0,0 +1,12 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Iosgram, 2026-12-14. SPDX-License-Identifier: GPL-2.0-or-later -->
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="108dp" android:height="108dp"
++    android:viewportWidth="108" android:viewportHeight="108">
++    <path android:fillColor="#173D59"
++        android:pathData="M24,8 H84 Q100,8 100,24 V84 Q100,100 84,100 H24 Q8,100 8,84 V24 Q8,8 24,8 Z"/>
++    <path android:fillColor="#91D9EC"
++        android:pathData="M28,29 H80 Q87,29 87,36 V62 Q87,69 80,69 H53 L39,82 V69 H28 Q21,69 21,62 V36 Q21,29 28,29 Z"/>
++    <path android:fillColor="#173D59"
++        android:pathData="M35,43 H73 V49 H35 Z M35,55 H62 V61 H35 Z"/>
++</vector>
+diff --git a/TMessagesProj/src/main/res/values-ar/strings.xml b/TMessagesProj/src/main/res/values-ar/strings.xml
+index 8b87004..7d3cce8 100644
+--- a/TMessagesProj/src/main/res/values-ar/strings.xml
++++ b/TMessagesProj/src/main/res/values-ar/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="AppName">تيليجرام</string>
+-    <string name="AppNameBeta">(Beta) تيليجرام</string>
++    <string name="AppName">iOSgram</string>
++    <string name="AppNameBeta">iOSgram Preview</string>
+     <string name="LanguageName">العربية</string>
+     <string name="English">الإنجليزية</string>
+     <string name="LanguageNameInEnglish">Arabic</string>
+diff --git a/TMessagesProj/src/main/res/values-de/strings.xml b/TMessagesProj/src/main/res/values-de/strings.xml
+index 9054784..9861d0c 100644
+--- a/TMessagesProj/src/main/res/values-de/strings.xml
++++ b/TMessagesProj/src/main/res/values-de/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="AppName">Telegram</string>
+-    <string name="AppNameBeta">Telegram Beta</string>
++    <string name="AppName">iOSgram</string>
++    <string name="AppNameBeta">iOSgram Preview</string>
+     <string name="LanguageName">Deutsch</string>
+     <string name="English">Englisch</string>
+     <string name="LanguageNameInEnglish">German</string>
+diff --git a/TMessagesProj/src/main/res/values-es/strings.xml b/TMessagesProj/src/main/res/values-es/strings.xml
+index 4779808..47026ae 100644
+--- a/TMessagesProj/src/main/res/values-es/strings.xml
++++ b/TMessagesProj/src/main/res/values-es/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="AppName">Telegram</string>
+-    <string name="AppNameBeta">Telegram Beta</string>
++    <string name="AppName">iOSgram</string>
++    <string name="AppNameBeta">iOSgram Preview</string>
+     <string name="LanguageName">Español</string>
+     <string name="English">Inglés</string>
+     <string name="LanguageNameInEnglish">Spanish</string>
+diff --git a/TMessagesProj/src/main/res/values-it/strings.xml b/TMessagesProj/src/main/res/values-it/strings.xml
+index 3e7688d..1dbf8de 100644
+--- a/TMessagesProj/src/main/res/values-it/strings.xml
++++ b/TMessagesProj/src/main/res/values-it/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="AppName">Telegram</string>
+-    <string name="AppNameBeta">Telegram Beta</string>
++    <string name="AppName">iOSgram</string>
++    <string name="AppNameBeta">iOSgram Preview</string>
+     <string name="LanguageName">Italiano</string>
+     <string name="English">Inglese</string>
+     <string name="LanguageNameInEnglish">Italian</string>
+diff --git a/TMessagesProj/src/main/res/values-ko/strings.xml b/TMessagesProj/src/main/res/values-ko/strings.xml
+index 6f75e2e..3144e1a 100644
+--- a/TMessagesProj/src/main/res/values-ko/strings.xml
++++ b/TMessagesProj/src/main/res/values-ko/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="AppName">텔레그램</string>
+-    <string name="AppNameBeta">텔레그램</string>
++    <string name="AppName">iOSgram</string>
++    <string name="AppNameBeta">iOSgram Preview</string>
+     <string name="LanguageName">한국어</string>
+     <string name="English">영어</string>
+     <string name="LanguageNameInEnglish">한국어</string>
+diff --git a/TMessagesProj/src/main/res/values-nl/strings.xml b/TMessagesProj/src/main/res/values-nl/strings.xml
+index f3df87e..3277e60 100644
+--- a/TMessagesProj/src/main/res/values-nl/strings.xml
++++ b/TMessagesProj/src/main/res/values-nl/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="AppName">Telegram</string>
+-    <string name="AppNameBeta">Telegram-bèta</string>
++    <string name="AppName">iOSgram</string>
++    <string name="AppNameBeta">iOSgram Preview</string>
+     <string name="LanguageName">Nederlands</string>
+     <string name="English">Engels</string>
+     <string name="LanguageNameInEnglish">Dutch</string>
+diff --git a/TMessagesProj/src/main/res/values-pt-rBR/strings.xml b/TMessagesProj/src/main/res/values-pt-rBR/strings.xml
+index 03d0ba3..07e55ac 100644
+--- a/TMessagesProj/src/main/res/values-pt-rBR/strings.xml
++++ b/TMessagesProj/src/main/res/values-pt-rBR/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="AppName">Telegram</string>
+-    <string name="AppNameBeta">Telegram Beta</string>
++    <string name="AppName">iOSgram</string>
++    <string name="AppNameBeta">iOSgram Preview</string>
+     <string name="LanguageName">Português (Brasil)</string>
+     <string name="English">Inglês</string>
+     <string name="LanguageNameInEnglish">Portuguese (Brazil)</string>
+diff --git a/TMessagesProj/src/main/res/values-ru/strings.xml b/TMessagesProj/src/main/res/values-ru/strings.xml
+index 24c5629..9f54f84 100644
+--- a/TMessagesProj/src/main/res/values-ru/strings.xml
++++ b/TMessagesProj/src/main/res/values-ru/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="AppName">Telegram</string>
+-    <string name="AppNameBeta">Telegram Beta</string>
++    <string name="AppName">iOSgram</string>
++    <string name="AppNameBeta">iOSgram Preview</string>
+     <string name="LanguageName">Русский</string>
+     <string name="English">Английский</string>
+     <string name="LanguageNameInEnglish">Russian</string>
+diff --git a/TMessagesProj/src/main/res/values-uk/strings.xml b/TMessagesProj/src/main/res/values-uk/strings.xml
+index d468344..bd133eb 100644
+--- a/TMessagesProj/src/main/res/values-uk/strings.xml
++++ b/TMessagesProj/src/main/res/values-uk/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="AppName">Telegram</string>
+-    <string name="AppNameBeta">Telegram Beta</string>
++    <string name="AppName">iOSgram</string>
++    <string name="AppNameBeta">iOSgram Preview</string>
+     <string name="LanguageName">Українська</string>
+     <string name="English">Англійська</string>
+     <string name="LanguageNameInEnglish">Ukrainian</string>
+diff --git a/TMessagesProj/src/main/res/values/strings.xml b/TMessagesProj/src/main/res/values/strings.xml
+index da8c1b7..692a9dd 100644
+--- a/TMessagesProj/src/main/res/values/strings.xml
++++ b/TMessagesProj/src/main/res/values/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="AppName">Telegram</string>
+-    <string name="AppNameBeta">Telegram Beta</string>
++    <string name="AppName">iOSgram</string>
++    <string name="AppNameBeta">iOSgram Preview</string>
+     <string name="LanguageName">English</string>
+     <string name="English">English</string>
+     <string name="LanguageNameInEnglish">English</string>

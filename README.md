@@ -2,12 +2,7 @@
 
 **iOSgram** is a working codename for an unofficial Android client based on Telegram's public Android source, with a visual direction inspired by **iOS 18**.
 
-This repository is a **starter overlay and design workspace**, not a complete Telegram checkout and not a release APK yet. It contains:
-- a project brief and implementation roadmap;
-- a reusable `ios18-android-ui` Agent Skill;
-- an initial Android Views design-token class;
-- an isolated bottom-tab-bar component;
-- a copy script for placing the Java files into a local Telegram source checkout.
+This repository contains the design workspace and a reproducible integration patch for Telegram Android. The first integrated milestone changes the actual main tabs and dialog search rather than drawing a mock UI. It is not a complete APK or an independent reimplementation of Telegram.
 
 ## Upstream source
 
@@ -27,46 +22,33 @@ The upstream project currently uses Java-based Android UI components. This start
 - Smooth but restrained motion; no gratuitous blur, glow, gradients, or “AI-looking” decoration.
 - Android back navigation, accessibility, touch targets, and system insets must continue to behave correctly.
 
-## Current status
+## Current status — 0.3.0 integration preview
 
 | Area | Status |
 |---|---|
-| Project brief and roadmap | Prepared |
-| iOS 18 design skill | Prepared |
-| Color / spacing / motion tokens | Initial implementation |
-| Bottom tab bar component | Initial isolated component |
-| Main Telegram navigation integration | Not started |
-| Chat list redesign | Not started |
-| Conversation redesign | Not started |
-| Settings / profile redesign | Not started |
-| APK build and device validation | Not started |
+| Design skill and UI primitives | Prepared |
+| Main navigation | Implemented in upstream source; build/device unverified |
+| Dialog search field | Implemented in upstream source; build/device unverified |
+| Liquid Glass | Disabled in shared lite-mode flags; build/device unverified |
+| Launcher name and original mark | Implemented; build/device unverified |
+| Chat rows, conversations, settings, profile | Planned |
+| APK build | Blocked by SDK and dedicated application configuration |
 
-The first Java components are intentionally isolated. They are **not wired into `LaunchActivity` yet**; integration must be done after inspecting the current navigation and fragment lifecycle in the exact upstream revision being used.
+## Prepare actual source
 
-## Get the upstream source
+The pinned Telegram revision is recorded in `UPSTREAM_REVISION` (Telegram 13.4.6 at the time of this patch). From this repository:
 
 ```bash
-git clone --recursive --shallow-submodules \
-  https://github.com/TelegramMessenger/Telegram-Android.git Telegram-Android
+bash scripts/prepare-upstream.sh
 ```
 
-The upstream README lists Android Studio 2025.1.4, Android NDK 27.2.12479018, and Android SDK 36 for its current build instructions. Re-check the upstream README before every build because these requirements can change.
+This checks out that exact upstream revision in `.work/Telegram-Android`, verifies and applies `patches/0001-classic-navigation.patch`. The real navigation, unread counts, long-press menus, account switching and search listeners remain upstream code. Runtime behavior is not yet verified.
 
-## Apply the starter overlay
+The previous `scripts/apply-overlay.sh` remains available for isolated component experiments, not required for this integration.
 
-From this repository:
+## Build a first private test APK
 
-```bash
-./scripts/apply-overlay.sh ../Telegram-Android
-```
-
-This copies the isolated Java files into:
-
-```text
-Telegram-Android/TMessagesProj/src/main/java/org/telegram/ui/ios18/
-```
-
-Then open the Telegram source checkout in Android Studio and integrate the component deliberately. The script does not modify existing Telegram files.
+See [build instructions](docs/BUILD_ANDROID.md). The debug build uses the package `io.iosgram.client.web` and an independent signing key. Keep personal credentials outside source control. The GitHub Actions workflow verifies patch applicability and is configured to build a debug APK once credentials are available.
 
 ## Important upstream requirements
 
@@ -86,8 +68,10 @@ See `docs/LICENSING_AND_IDENTITY.md` before publishing anything.
 .
 ├── .agents/skills/ios18-android-ui/   # reusable Agent Skill
 ├── docs/                              # design, architecture, roadmap
+├── UPSTREAM_REVISION                  # exact source revision
+├── patches/0001-classic-navigation.patch
 ├── patches/ios18-ui/                  # isolated Java UI components
-├── scripts/apply-overlay.sh
+├── scripts/                           # checkout, configuration and build
 └── AGENTS.md                          # durable coding instructions
 ```
 
