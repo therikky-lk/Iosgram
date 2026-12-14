@@ -1,0 +1,83 @@
+{
+  "version": "0.1",
+  "target": "iOS 18 visual language adapted to Android",
+  "antiGoals": [
+    "iOS 26 Liquid Glass",
+    "excessive blur",
+    "neon glow",
+    "decorative gradients"
+  ],
+  "colors": {
+    "light": {
+      "background": "#F2F2F7",
+      "surface": "#FFFFFF",
+      "surfaceSecondary": "#E5E5EA",
+      "textPrimary": "#000000",
+      "textSecondary": "#8E8E93",
+      "accent": "#007AFF",
+      "separator": "#1F000000",
+      "bubbleIncoming": "#E9E9EB",
+      "bubbleOutgoing": "#007AFF",
+      "destructive": "#FF3B30",
+      "success": "#34C759"
+    },
+    "darkAmoled": {
+      "background": "#000000",
+      "surface": "#1C1C1E",
+      "surfaceSecondary": "#2C2C2E",
+      "textPrimary": "#FFFFFF",
+      "textSecondary": "#8E8E93",
+      "accent": "#0A84FF",
+      "separator": "#2EFFFFFF",
+      "bubbleIncoming": "#262629",
+      "bubbleOutgoing": "#0A84FF",
+      "destructive": "#FF453A",
+      "success": "#30D158"
+    }
+  },
+  "spacingDp": {
+    "base": 4,
+    "pageInset": 16,
+    "groupGapMin": 20,
+    "groupGapMax": 28
+  },
+  "radiiDp": {
+    "button": [
+      10,
+      14
+    ],
+    "card": [
+      12,
+      16
+    ],
+    "chatBubble": [
+      16,
+      20
+    ],
+    "sheetTop": [
+      16,
+      22
+    ]
+  },
+  "typographySp": {
+    "largeTitle": 34,
+    "screenTitle": 24,
+    "sectionTitle": 18,
+    "body": 16,
+    "secondary": 14,
+    "caption": 12,
+    "tabLabel": 11
+  },
+  "motionMs": {
+    "tap": 140,
+    "control": 190,
+    "screen": 280,
+    "sheet": 300
+  },
+  "navigationTabs": [
+    "Chats",
+    "Contacts",
+    "Calls",
+    "Settings"
+  ]
+}
