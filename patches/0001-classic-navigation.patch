@@ -299,22 +299,13 @@ index e252496..1a8e638 100644
  
      public void setGestureSelectedOverride(float gestureSelectedOverride, boolean allow) {
          this.gestureSelectedOverride = gestureSelectedOverride;
-@@ -151,7 +158,13 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -151,4 +158,4 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
      protected void dispatchDraw(@NonNull Canvas canvas) {
          final float viewWidth = hasVisualWidth ? visualWidth : getWidth();
          final float selectedFactor = hasGestureSelectedOverride ? gestureSelectedOverride : isSelectedAnimator.getFloatValue();
 -        if (selectedFactor > 0 && !skipDrawSelector) {
-+        if (classicMainTab && selectedFactor > 0 && !skipDrawSelector) {
-+            // A slim selection marker, visually distinct from the original glass capsule.
-+            paintCounterBackground.setColor(Theme.multAlpha(colorSelectedText, selectedFactor));
-+            tmpRectF.set(viewWidth / 2f - dp(9), getHeight() - dp(3),
-+                         viewWidth / 2f + dp(9), getHeight() - dp(1));
-+            canvas.drawRoundRect(tmpRectF, dp(1), dp(1), paintCounterBackground);
-+        } else if (selectedFactor > 0 && !skipDrawSelector) {
-             final float alpha = AnimatorUtils.DECELERATE_INTERPOLATOR.getInterpolation(selectedFactor);
- 
-             paintCounterBackground.setColor(Theme.multAlpha(colorSelected, 0.09f * alpha));
-@@ -234,7 +247,12 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
++        if (!classicMainTab && selectedFactor > 0 && !skipDrawSelector) {
+@@ -234,7 +241,12 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
          isSelectedAnimator.setValue(selected, animated);
          checkPlayAnimation(animated);
  
@@ -328,7 +319,7 @@ index e252496..1a8e638 100644
      }
  
      public boolean isTabSelected() {
-@@ -267,9 +285,9 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -267,9 +279,9 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
      @Override
      public void updateColors() {
          // every theme frame: applyColors allocates a color filter, so only when a color changed
@@ -341,7 +332,7 @@ index e252496..1a8e638 100644
              updateColorsLottie();
          }
      }
-@@ -279,12 +297,16 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -279,12 +291,16 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
          colors.add(Theme.key_glass_tabUnselected);
          colors.add(Theme.key_glass_tabSelected);
          colors.add(Theme.key_glass_tabSelectedText);
@@ -395,32 +386,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b
 index ff1bbd6..a9ebfd1 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -151,18 +151,15 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
-     private UpdateLayoutWrapper updateLayoutWrapper;
-     private FrameLayout tabsViewWrapper;
-     private MainTabsLayout tabsView;
--    private BlurredBackgroundDrawable tabsViewBackground;
-+    // Iosgram, 2026-12-14: use a solid, theme-aware navigation surface.
-+    private org.telegram.ui.ios18.ClassicTabBarBackground tabsViewBackground;
-     private View fadeView;
- 
-     public MainTabsActivity() {
-         super();
--        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
--            iBlur3SourceTabGlass = createTabSource(false);
--            iBlur3SourceTabFrosted = createTabSource(true);
--        } else {
--            iBlur3SourceTabGlass = null;
--            iBlur3SourceTabFrosted = null;
--        }
-+        // The classic navigation surface does not sample the content below it.
-+        iBlur3SourceTabGlass = null;
-+        iBlur3SourceTabFrosted = null;
- 
-         iBlur3SourceColor = new GlassSourceColor();
- 
-@@ -370,8 +367,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
- 
+@@ -370,6 +370,6 @@
          tabsView = new MainTabsLayout(context, resourceProvider);
          tabsView.setClipChildren(false);
 -        tabsView.setPadding(dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4), dp(DialogsActivity.MAIN_TABS_MARGIN + 4));
@@ -429,33 +395,61 @@ index ff1bbd6..a9ebfd1 100644
 +        tabsView.setPadding(dp(8), dp(12), dp(8), dp(6));
  
          tabs = new GlassTabView[INDEX_PROFILE + 1];
-         tabs[INDEX_CHATS] = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CHATS, R.string.MainTabsChats);
-@@ -394,6 +391,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
- 
+@@ -395,4 +395,5 @@
          for (final int index : TABS_ORDER) {
              final GlassTabView view = tabs[index];
 +            view.setClassicMainTab(true);
  
              tabs[index].setOnClickListener(v -> {
-                 if (viewPager.isManualScrolling() || viewPager.isTouch()) {
-@@ -425,16 +423,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -424,31 +425,31 @@
+         iBlur3SourceColor.setColor(getThemedColor(Theme.key_windowBackgroundWhite));
  
          final ViewPositionWatcher viewPositionWatcher = new ViewPositionWatcher(contentView);
  
--        BlurredBackgroundDrawableViewFactory iBlur3FactoryGlass = new BlurredBackgroundDrawableViewFactory(
--            iBlur3SourceTabGlass != null ? iBlur3SourceTabGlass : iBlur3SourceColor,
--            iBlur3SourceTabFrosted != null ? iBlur3SourceTabFrosted : iBlur3SourceColor,
--            iBlur3SourceColor);
--        iBlur3FactoryGlass.setSourceRootView(viewPositionWatcher, contentView);
++        tabsViewWrapper = new FrameLayout(context);
++        tabsViewWrapper.setOnClickListener(v -> {});
++        tabsViewWrapper.addView(tabsView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
++        tabsViewWrapper.setClipToPadding(false);
++
+         BlurredBackgroundDrawableViewFactory iBlur3FactoryGlass = new BlurredBackgroundDrawableViewFactory(
+             iBlur3SourceTabGlass != null ? iBlur3SourceTabGlass : iBlur3SourceColor,
+             iBlur3SourceTabFrosted != null ? iBlur3SourceTabFrosted : iBlur3SourceColor,
+             iBlur3SourceColor);
+         iBlur3FactoryGlass.setSourceRootView(viewPositionWatcher, contentView);
 -        iBlur3FactoryGlass.setLiquidGlassEffectAllowed(true);
--
+ 
 -        tabsViewBackground = iBlur3FactoryGlass.create(tabsView, BlurredBackgroundProviderImpl.mainTabs(resourceProvider));
 -        tabsViewBackground.setRadius(dp(DialogsActivity.MAIN_TABS_HEIGHT / 2f));
 -        tabsViewBackground.setPadding(dp(DialogsActivity.MAIN_TABS_MARGIN - 0.334f));
-+        tabsViewBackground = new org.telegram.ui.ios18.ClassicTabBarBackground(resourceProvider);
-         tabsView.setBackground(tabsViewBackground);
+-        tabsView.setBackground(tabsViewBackground);
++        // No Liquid Glass opt-in: the drawable factory selects the ordinary frosted source.
++        tabsViewBackground = iBlur3FactoryGlass.create(tabsViewWrapper, new org.telegram.ui.ios18.ClassicTabBarBackground(resourceProvider));
++        tabsViewBackground.setRadius(0);
++        tabsViewWrapper.setBackground(tabsViewBackground);
  
          BlurredBackgroundDrawableViewFactory iBlur3FactoryFade = new BlurredBackgroundDrawableViewFactory(iBlur3SourceColor);
+         iBlur3FactoryFade.setSourceRootView(viewPositionWatcher, contentView);
+ 
+         fadeView = new FadeView(context);
+         BlurredBackgroundWithFadeDrawable fadeDrawable = new BlurredBackgroundWithFadeDrawable(iBlur3FactoryFade.create(fadeView, null));
+         fadeDrawable.setFadeHeight(dp(60), true);
+         fadeView.setBackground(fadeDrawable);
+ 
+         contentView.addView(fadeView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 0, Gravity.BOTTOM));
+ 
+-        tabsViewWrapper = new FrameLayout(context);
+-        tabsViewWrapper.setOnClickListener(v -> {});
+-        tabsViewWrapper.addView(tabsView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
+-        tabsViewWrapper.setClipToPadding(false);
+         contentView.addView(tabsViewWrapper, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM));
+@@ -1392,5 +1393,5 @@
+         final int updateLayoutHeight = updateLayoutWrapper != null && updateLayoutWrapper.isUpdateLayoutVisible() ? dp(UpdateLayoutWrapper.HEIGHT) : 0;
+-        final int bottom = contentView.getHeight() - navigationBarHeight - updateLayoutHeight - dp(DialogsActivity.MAIN_TABS_MARGIN);
+-        final int top = bottom - dp(DialogsActivity.MAIN_TABS_HEIGHT);
++        final int bottom = contentView.getHeight() - updateLayoutHeight;
++        final int top = bottom - navigationBarHeight - dp(DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS);
+ 
+         for (int a = 0, N = fragmentsArr.size(); a < N; a++) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsLayout.java
 index a08be66..2acbe14 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsLayout.java
@@ -520,68 +514,52 @@ index a08be66..2acbe14 100644
              final float x = animatedLongSelectedViewCenterX + animatedLongSelectedViewOffsetX;
              final float sWidth = getInterpolatedWidthByX(x, this);
              final float sHeight = getHeight() - getPaddingTop() - getPaddingBottom();
+@@ -332,4 +348,9 @@
+         }
+ 
+         super.dispatchDraw(canvas);
++        if (classicStyle) {
++            final boolean dark = resourcesProvider != null ? resourcesProvider.isDark() : Theme.isCurrentThemeDark();
++            selectorPaint.setColor(dark ? 0x2EFFFFFF : 0x1F000000);
++            canvas.drawRect(0, 0, getWidth(), dp(1), selectorPaint);
++        }
+     }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ios18/ClassicTabBarBackground.java b/TMessagesProj/src/main/java/org/telegram/ui/ios18/ClassicTabBarBackground.java
 new file mode 100644
-index 0000000..25c20f6
+index 0000000..0000000
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ios18/ClassicTabBarBackground.java
-@@ -0,0 +1,50 @@
+@@ -0,0 +0,24 @@
 +/*
 + * Iosgram, 2026-12-14.
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
 +package org.telegram.ui.ios18;
 +
-+import android.graphics.Canvas;
-+import android.graphics.ColorFilter;
-+import android.graphics.Paint;
-+import android.graphics.PixelFormat;
-+import android.graphics.Rect;
-+import android.graphics.drawable.Drawable;
-+import androidx.annotation.NonNull;
 +import org.telegram.ui.ActionBar.Theme;
++import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundProviderBuilder;
 +
-+/** Solid theme surface with a one-pixel top divider; no content capture or blur. */
-+public final class ClassicTabBarBackground extends Drawable {
-+    private final Theme.ResourcesProvider resourcesProvider;
-+    private final Paint paint = new Paint();
-+    private int surface, divider, alpha = 255;
-+
++/**
++ * Theme-tinted matte blur for the fixed, edge-to-edge main tab bar.
++ * The host creates it with the frosted source and never enables Liquid Glass.
++ */
++public final class ClassicTabBarBackground extends BlurredBackgroundProviderBuilder {
 +    public ClassicTabBarBackground(Theme.ResourcesProvider resourcesProvider) {
-+        this.resourcesProvider = resourcesProvider;
-+        updateColors();
++        super(resourcesProvider);
++        setBackgroundColor((r, isDark) -> isDark ? 0xD9000000 : 0xD9FFFFFF);
++        setStrokeColorTop(0, 0);
++        setStrokeColorBottom(0, 0);
++        setShadowColor(0, 0);
++        setStrokeWidth(0f, 0f);
++        setShadowLayer(0f, 0f, 0f);
 +    }
-+
-+    public void updateColors() {
-+        surface = Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider);
-+        divider = Theme.getColor(Theme.key_divider, resourcesProvider);
-+        invalidateSelf();
-+    }
-+
-+    @Override public void draw(@NonNull Canvas canvas) {
-+        Rect rect = getBounds();
-+        paint.setColor(Theme.multAlpha(surface, alpha / 255f));
-+        canvas.drawRect(rect, paint);
-+        paint.setColor(Theme.multAlpha(divider, alpha / 255f));
-+        canvas.drawRect(rect.left, rect.top, rect.right, rect.top + 1, paint);
-+    }
-+
-+    @Override public void setAlpha(int alpha) {
-+        this.alpha = alpha;
-+        invalidateSelf();
-+    }
-+    @Override public void setColorFilter(ColorFilter filter) {
-+        paint.setColorFilter(filter);
-+        invalidateSelf();
-+    }
-+    @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
 +}
 diff --git a/TMessagesProj/src/main/res/drawable/iosgram_launcher.xml b/TMessagesProj/src/main/res/drawable/iosgram_launcher.xml
 new file mode 100644
 index 0000000..aaa9e9e
 --- /dev/null
 +++ b/TMessagesProj/src/main/res/drawable/iosgram_launcher.xml
-@@ -0,0 +1,12 @@
+@@ -0,0 +0,12 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<!-- Iosgram, 2026-12-14. SPDX-License-Identifier: GPL-2.0-or-later -->
 +<vector xmlns:android="http://schemas.android.com/apk/res/android"
